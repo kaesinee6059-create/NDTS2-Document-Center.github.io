@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDT S2 Document Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1e88e5; /* น้ำเงินสดใสและดูเป็นมืออาชีพ */
+            --primary-light: #6ab7ff;
+            --accent-color: #ffc107; /* สีเหลืองสำหรับไอคอน/เน้น */
+            --danger-color: #e53935; /* สีแดงสำหรับ Admin/ลบ/รีเซ็ต */
+            --success-color: #43a047; /* สีเขียวสำหรับดาวน์โหลด */
+            --background-color: #e3f2fd; /* พื้นหลังสีฟ้าอ่อนมาก */
+            --card-background: #ffffff;
+            --text-color: #263238;
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+        }
+        header h1 i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        /* Card/Section Styling */
+        main {
+            padding: 40px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-grow: 1;
+        }
+        .card {
+            background-color: var(--card-background);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 700px;
+            transition: transform var(--transition-speed);
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        .card h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        /* Button Styling (Interactive Effect) */
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+            margin-left: 10px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn i { margin-right: 5px; }
+
+        .primary-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .primary-btn:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .secondary-btn {
+            background-color: #6c757d;
+            color: white;
+        }
+        .secondary-btn:hover {
+            background-color: #5a6268;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .admin-btn {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        .admin-btn:hover {
+            background-color: #c82333;
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        .reset-btn {
+            background-color: #795548; /* สีน้ำตาลเข้มสำหรับ Reset */
+        }
+        .reset-btn:hover {
+            background-color: #5d4037;
+        }
+
+        /* Input/Form Styling */
+        input[type="password"], input[type="text"], select, input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            border: 1px solid #cfd8dc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(30, 136, 229, 0.5);
+            outline: none;
+        }
+
+        /* Document List */
+        .doc-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            background-color: #f7f9fa;
+            border: 1px solid #eceff1;
+            transition: background-color var(--transition-speed), transform var(--transition-speed);
+        }
+        .doc-item:hover {
+            background-color: #e0f2f1;
+            transform: translateX(5px);
+        }
+        .doc-info {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            overflow: hidden;
+        }
+        .doc-item span {
+            margin-left: 15px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .doc-item i {
+            font-size: 1.5em;
+        }
+
+        .icon-pdf { color: var(--danger-color); }
+        .icon-docx { color: #2e7d32; }
+        .icon-pptx { color: var(--accent-color); }
+        .icon-file { color: #546e7a; }
+
+        .download-btn {
+            background-color: var(--success-color);
+        }
+        .download-btn:hover {
+            background-color: #388e3c;
+        }
+        .delete-btn {
+            background-color: var(--danger-color);
+            margin-left: 15px;
+        }
+
+        /* Controls and Admin Specific Styles */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .controls > * {
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+        .category-tag {
+            display: inline-block;
+            background-color: #e0f7fa;
+            border: 1px solid #b2ebf2;
+            color: #00838f;
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin: 5px 5px 0 0;
+            font-size: 0.9em;
+        }
+        .delete-cat {
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 5px;
+            padding: 0;
+            line-height: 1;
+        }
+        
+        /* Category Selector Specific Styles */
+        #categorySelector .category-button-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        #categorySelector .cat-btn {
+            background-color: var(--card-background);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            flex: 1 1 45%;
+            min-width: 150px;
+            padding: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        #categorySelector .cat-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 8px rgba(30, 136, 229, 0.4);
+            transform: translateY(-2px);
+        }
+
+
+        /* Messages */
+        .error-message { color: var(--danger-color); font-weight: bold; margin-top: 10px; }
+        .success-message { color: var(--success-color); font-weight: bold; margin-top: 10px; }
+
+        /* Footer (ปรับปรุงตามข้อ 2) */
+        footer {
+            text-align: center;
+            padding: 15px 0;
+            background-color: var(--text-color);
+            color: white;
+            margin-top: auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        /* Admin Document List Header */
+        .admin-doc-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .admin-doc-controls h3 {
+            margin: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            header h1 {
+                margin-bottom: 10px;
+            }
+            .card {
+                padding: 20px;
+            }
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .controls > * {
+                width: 100%;
+                margin: 0 0 10px 0;
+            }
+            .admin-doc-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .admin-doc-controls > * {
+                width: 100%;
+                margin: 5px 0;
+            }
+            .doc-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .doc-info {
+                margin-bottom: 10px;
+                width: 100%;
+            }
+            .doc-item span {
+                white-space: normal;
+                word-break: break-word;
+            }
+            .download-btn, .delete-btn {
+                width: 100%;
+                margin-left: 0 !important;
+                margin-top: 10px;
+            }
+            #uploadBtn {
+                margin-left: 0;
+            }
+            #categorySelector .cat-btn {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-file-alt"></i> NDT S2 Document Center</h1>
+            <nav>
+                <button id="logoutBtn" class="btn admin-btn" style="display: none;"><i class="fas fa-sign-out-alt"></i> ออกจากระบบ</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="mainLoginSelect" class="card" style="display: block; max-width: 400px; text-align: center;">
+            <h2>ยินดีต้อนรับสู่ระบบจัดการเอกสาร <br> NDT S2 Document Center</h2>
+            <p style="margin-bottom: 30px;">กรุณาเลือกประเภทผู้ใช้งานเพื่อเข้าสู่ระบบ</p>
+            <button id="showUserLoginBtn" class="btn primary-btn" style="width: 100%; margin-bottom: 15px;"><i class="fas fa-users"></i> เข้าระบบผู้ใช้งาน</button>
+            <button id="showAdminLoginBtn" class="btn admin-btn" style="width: 100%;"><i class="fas fa-user-shield"></i> เข้าระบบผู้ดูแล</button>
+        </section>
+
+        <section id="userLogin" class="card login-form" style="display: none; max-width: 400px;">
+            <h2><i class="fas fa-lock"></i> เข้าสู่ระบบผู้ใช้งาน</h2>
+            <p>กรุณาใส่รหัสผ่านเพื่อเข้าถึงเอกสาร</p>
+            <input type="password" id="userPassword" placeholder="รหัสผ่าน">
+            <button id="accessDocsBtn" class="btn primary-btn"><i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ</button>
+            <button id="userLoginBackBtn" class="btn secondary-btn" style="margin-left: 10px;"><i class="fas fa-arrow-left"></i> ย้อนกลับ</button>
+            <p id="userMessage" class="message error-message"></p>
+        </section>
+
+        <section id="adminLogin" class="card login-form" style="display: none; max-width: 400px;">
+            <h2><i class="fas fa-user-shield"></i> เข้าสู่ระบบผู้ดูแล</h2>
+            <p>กรุณาใส่รหัสผ่านผู้ดูแลเพื่อเข้าสู่ระบบ</p>
+            <input type="password" id="adminPassword" placeholder="รหัสผ่านผู้ดูแล">
+            <button id="adminAccessBtn" class="btn admin-btn"><i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ</button>
+            <button id="adminLoginBackBtn" class="btn secondary-btn" style="margin-left: 10px;"><i class="fas fa-arrow-left"></i> ย้อนกลับ</button>
+            <p id="adminMessage" class="message error-message"></p>
+        </section>
+        
+        <section id="categorySelector" class="card" style="display: none; max-width: 550px; text-align: center;">
+            <h2><i class="fas fa-stream"></i> เลือกกลุ่มประเภทเอกสารหลัก</h2>
+            <p>กรุณาเลือกประเภทเอกสารที่คุณต้องการเข้าถึง</p>
+            <div id="categoryButtonList" class="category-button-list">
+            </div>
+            <button id="categoryBackBtn" class="btn secondary-btn" style="margin-top: 30px;"><i class="fas fa-sign-out-alt"></i> ออกจากระบบ</button>
+        </section>
+
+        <section id="documentViewer" class="card" style="display: none;">
+            <h2 id="viewerTitle"><i class="fas fa-folder-open"></i> เอกสารทั้งหมด</h2>
+            <div class="controls">
+                <select id="docTypeFilter">
+                    <option value="all">เอกสารทั้งหมด (หลัก - ย่อย)</option>
+                </select>
+                <button id="goBackBtn" class="btn secondary-btn"><i class="fas fa-arrow-left"></i> ย้อนกลับ</button> 
+            </div>
+            
+            <hr>
+
+            <div id="documentList">
+                <p id="docListEmptyMsg" style="text-align: center;">ยังไม่มีเอกสารในระบบ</p>
+            </div>
+        </section>
+
+        <section id="adminPanel" class="card" style="display: none;">
+            <h2><i class="fas fa-cogs"></i> แผงควบคุมผู้ดูแล</h2>
+            
+            <div class="controls">
+                <button id="adminBackBtn" class="btn secondary-btn"><i class="fas fa-arrow-left"></i> ย้อนกลับ</button>
+                
+                <button id="resetSystemBtn" class="btn reset-btn" style="margin-left: auto;"><i class="fas fa-undo"></i> รีเซ็ตระบบทั้งหมด</button>
+            </div>
+
+            <div class="upload-section">
+                <h3>อัพโหลดเอกสาร (จำลอง)</h3>
+                <input type="file" id="fileUploader" multiple>
+                <select id="uploadDocType">
+                </select>
+                <button id="uploadBtn" class="btn primary-btn" style="margin-left: 0;"><i class="fas fa-upload"></i> อัพโหลดเอกสาร</button>
+                <p id="uploadMessage" class="message"></p>
+            </div>
+
+            <hr>
+            
+            <div class="category-section">
+                <h3>จัดการประเภทเอกสาร</h3>
+                <input type="text" id="newCategoryName" placeholder="1. ชื่อประเภทเอกสารหลัก (เช่น: NDT)">
+                <input type="text" id="newSubCategoryName" placeholder="2. ชื่อเอกสารย่อย (เช่น: Report, Procedure)"> 
+                <button id="addCategoryBtn" class="btn secondary-btn"><i class="fas fa-plus"></i> สร้างประเภทเอกสาร</button>
+                <p id="categoryMessage" class="message"></p>
+                <div id="currentCategories" class="category-list">
+                    </div>
+            </div>
+            
+            <hr>
+
+            <div class="admin-doc-list">
+                <div class="admin-doc-controls">
+                    <h3>จัดการ/ลบเอกสาร (จำลอง)</h3>
+                </div>
+                <div id="adminDocumentList">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; NDT S2 Document Center | SIWA TESTING INSPECTION & CONSULTING CO.,LTD.</p>
+    </footer>
+
+    <script>
+        // --- Elements ---
+        const mainLoginSelect = document.getElementById('mainLoginSelect');
+        const userLoginSection = document.getElementById('userLogin');
+        const adminLoginSection = document.getElementById('adminLogin');
+        const categorySelectorSection = document.getElementById('categorySelector'); 
+        const documentViewerSection = document.getElementById('documentViewer');
+        const adminPanelSection = document.getElementById('adminPanel');
+        
+        const userPasswordInput = document.getElementById('userPassword');
+        const adminPasswordInput = document.getElementById('adminPassword');
+        const accessDocsBtn = document.getElementById('accessDocsBtn');
+        const adminAccessBtn = document.getElementById('adminAccessBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userMessage = document.getElementById('userMessage');
+        const adminMessage = document.getElementById('adminMessage');
+        const uploadMessage = document.getElementById('uploadMessage');
+        const categoryMessage = document.getElementById('categoryMessage');
+        const docTypeFilter = document.getElementById('docTypeFilter'); 
+        const documentListContainer = document.getElementById('documentList');
+        const adminDocumentListContainer = document.getElementById('adminDocumentList');
+        const uploadDocTypeSelect = document.getElementById('uploadDocType');
+        const fileUploader = document.getElementById('fileUploader');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const newCategoryNameInput = document.getElementById('newCategoryName');
+        const newSubCategoryNameInput = document.getElementById('newSubCategoryName');
+        const addCategoryBtn = document.getElementById('addCategoryBtn');
+        const currentCategoriesContainer = document.getElementById('currentCategories');
+        const categoryButtonList = document.getElementById('categoryButtonList'); 
+        const viewerTitle = document.getElementById('viewerTitle'); 
+
+        const showUserLoginBtn = document.getElementById('showUserLoginBtn');
+        const showAdminLoginBtn = document.getElementById('showAdminLoginBtn');
+        const userLoginBackBtn = document.getElementById('userLoginBackBtn');
+        const adminLoginBackBtn = document.getElementById('adminLoginBackBtn');
+        const categoryBackBtn = document.getElementById('categoryBackBtn');
+        const goBackBtn = document.getElementById('goBackBtn'); 
+        const adminBackBtn = document.getElementById('adminBackBtn'); 
+        
+        const resetSystemBtn = document.getElementById('resetSystemBtn'); 
+
+        // --- Passwords (Client-side DEMO, NOT SECURE) ---
+        const USER_PASS = 'NDTS2DC'; 
+        const ADMIN_PASS = 'NDTS2KNP';
+
+        // --- Initial Data ---
+        const INITIAL_CATEGORIES = [
+            { value: 'ndt', name: 'NDT', subValue: 'manual', subName: 'คู่มือ' },
+            { value: 'ndt', name: 'NDT', subValue: 'report', subName: 'รายงาน' },
+            { value: 'general', name: 'ทั่วไป', subValue: 'presentation', subName: 'การนำเสนอ' }
+        ];
+
+        // --- State (ใช้ localStorage เพื่อเก็บข้อมูลถาวรในเบราว์เซอร์) ---
+        let isLoggedIn;
+        let userRole;
+        let selectedFilter; 
+        let documents; 
+        let categories;
+        let nextDocId;
+
+        function loadInitialState() {
+            // โหลดสถานะจาก localStorage
+            isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            userRole = localStorage.getItem('userRole') || 'guest';
+            selectedFilter = localStorage.getItem('selectedFilter') || 'all'; 
+            documents = JSON.parse(localStorage.getItem('documents')) || []; 
+            categories = JSON.parse(localStorage.getItem('categories')) || INITIAL_CATEGORIES;
+            // คำนวณ nextDocId จากเอกสารที่มีอยู่
+            nextDocId = documents.length > 0 ? Math.max(...documents.map(d => d.id)) + 1 : 1;
+        }
+
+        // --- Utility Functions ---
+
+        function saveState() {
+            localStorage.setItem('documents', JSON.stringify(documents));
+            localStorage.setItem('categories', JSON.stringify(categories));
+            localStorage.setItem('selectedFilter', selectedFilter);
+            localStorage.setItem('isLoggedIn', isLoggedIn);
+            localStorage.setItem('userRole', userRole);
+        }
+
+        function getFileIcon(ext) {
+            switch (ext.toLowerCase()) {
+                case 'pdf': return 'fas fa-file-pdf icon-pdf';
+                case 'docx':
+                case 'doc': return 'fas fa-file-word icon-docx';
+                case 'xlsx':
+                case 'xls': return 'fas fa-file-excel icon-docx';
+                case 'pptx':
+                case 'ppt': return 'fas fa-file-powerpoint icon-pptx';
+                default: return 'fas fa-file icon-file';
+            }
+        }
+
+        // --- Rendering Functions ---
+
+        function renderCategories() {
+            const mainCategoriesMap = new Map();
+            categories.forEach(cat => {
+                if (!mainCategoriesMap.has(cat.value)) {
+                    mainCategoriesMap.set(cat.value, cat.name);
+                }
+            });
+
+            // 1. อัปเดต Upload Select (Admin only)
+            uploadDocTypeSelect.innerHTML = '';
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                const uniqueValue = `${cat.value}-${cat.subValue}`; 
+                option.value = uniqueValue;
+                option.textContent = `${cat.name} - ${cat.subName}`;
+                uploadDocTypeSelect.appendChild(option.cloneNode(true));
+            });
+
+            if (categories.length === 0) {
+                uploadDocTypeSelect.innerHTML = '<option value="">กรุณาสร้างประเภทเอกสารก่อน</option>';
+            }
+
+            // 2. จัดการ Dropdown Filter (#docTypeFilter)
+            docTypeFilter.innerHTML = ''; 
+            
+            const isUserViewingMainCategory = userRole === 'user' && !selectedFilter.includes('-') && selectedFilter !== 'all';
+            
+            if (isUserViewingMainCategory) {
+                const mainName = mainCategoriesMap.get(selectedFilter) || 'เอกสาร';
+
+                const allOption = document.createElement('option');
+                allOption.value = selectedFilter; 
+                allOption.textContent = `เอกสารทั้งหมดในกลุ่ม: ${mainName}`;
+                docTypeFilter.appendChild(allOption);
+
+                categories.filter(cat => cat.value === selectedFilter).forEach(cat => {
+                    const option = document.createElement('option');
+                    const uniqueValue = `${cat.value}-${cat.subValue}`; 
+                    option.value = uniqueValue; 
+                    option.textContent = `  - ${cat.subName}`; 
+                    docTypeFilter.appendChild(option);
+                });
+
+            } else {
+                const allOption = document.createElement('option');
+                allOption.value = 'all'; 
+                allOption.textContent = 'เอกสารทั้งหมด (หลัก - ย่อย)';
+                docTypeFilter.appendChild(allOption);
+
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    const uniqueValue = `${cat.value}-${cat.subValue}`; 
+                    option.value = uniqueValue;
+                    option.textContent = `${cat.name} - ${cat.subName}`;
+                    docTypeFilter.appendChild(option);
+                });
+            }
+            
+            docTypeFilter.value = selectedFilter;
+
+            // 3. อัปเดต Category Button List (User เลือกครั้งแรก)
+            categoryButtonList.innerHTML = '';
+            mainCategoriesMap.forEach((name, value) => {
+                const button = document.createElement('button');
+                button.className = 'btn cat-btn';
+                button.setAttribute('data-category', value);
+                button.innerHTML = `<i class="fas fa-list-alt"></i> ${name}`;
+                button.addEventListener('click', () => selectCategory(value, name)); 
+                categoryButtonList.appendChild(button);
+            });
+
+            // 4. อัปเดต Category List ใน Admin Panel
+            currentCategoriesContainer.innerHTML = '';
+            if (categories.length === 0) {
+                currentCategoriesContainer.innerHTML = '<p style="font-style: italic;">ยังไม่มีประเภทเอกสาร</p>';
+            } else {
+                categories.forEach(cat => {
+                    const uniqueValue = `${cat.value}-${cat.subValue}`; 
+                    const tag = document.createElement('span');
+                    tag.className = 'category-tag';
+                    // เพิ่ม data-cat attribute ในปุ่ม 'x'
+                    tag.innerHTML = `${cat.name} - ${cat.subName} <button class="delete-cat" data-cat="${uniqueValue}">x</button>`;
+                    currentCategoriesContainer.appendChild(tag);
+                });
+            }
+        }
+
+        function renderDocumentList(filterType = 'all') {
+            documentListContainer.innerHTML = '';
+            adminDocumentListContainer.innerHTML = '';
+            let documentsFound = false;
+            
+            if (userRole === 'user') {
+                let titleName = 'เอกสารทั้งหมด';
+                if (filterType !== 'all') {
+                    const parts = filterType.split('-');
+                    if (parts.length === 2) {
+                        const cat = categories.find(c => c.value === parts[0] && c.subValue === parts[1]);
+                        titleName = cat ? `${cat.name} - ${cat.subName}` : 'เอกสารที่ถูกกรอง';
+                    } else {
+                        const cat = categories.find(c => c.value === filterType);
+                        titleName = cat ? `เอกสารทั้งหมดในกลุ่ม: ${cat.name}` : 'เอกสารที่ถูกกรอง';
+                    }
+                }
+                viewerTitle.innerHTML = `<i class="fas fa-folder-open"></i> ${titleName}`;
+            } else {
+                viewerTitle.innerHTML = `<i class="fas fa-folder-open"></i> จัดการเอกสาร (ทั้งหมด)`;
+            }
+
+            const filteredDocuments = documents.filter(doc => {
+                if (filterType === 'all') return true;
+                
+                const docParts = doc.type.split('-');
+                if (docParts.length !== 2) return false; 
+
+                const [docMain] = docParts;
+                
+                if (filterType.includes('-')) {
+                    return doc.type === filterType;
+                } 
+                else {
+                    return docMain === filterType;
+                }
+            });
+
+            filteredDocuments.forEach(doc => {
+                documentsFound = true;
+                
+                const catInfo = categories.find(c => `${c.value}-${c.subValue}` === doc.type);
+                const typeDisplay = catInfo ? `${catInfo.name} - ${catInfo.subName}` : 'ไม่ระบุ';
+
+                const docElement = document.createElement('div');
+                docElement.className = 'doc-item';
+                docElement.innerHTML = `
+                    <div class="doc-info">
+                        <i class="${getFileIcon(doc.extension)}"></i>
+                        <span>${doc.name} (ประเภท: ${typeDisplay})</span>
+                    </div>
+                    <a href="${doc.blobUrl || '#'}" class="btn download-btn" download="${doc.name}"><i class="fas fa-download"></i> ดาวน์โหลด</a>
+                `;
+                documentListContainer.appendChild(docElement);
+
+                const adminDocElement = document.createElement('div');
+                adminDocElement.className = 'doc-item';
+                adminDocElement.innerHTML = `
+                    <div class="doc-info">
+                        <i class="${getFileIcon(doc.extension)}"></i>
+                        <span>${doc.name} (ประเภท: ${typeDisplay})</span>
+                    </div>
+                    <button class="btn delete-btn" data-doc-id="${doc.id}"><i class="fas fa-trash-alt"></i> ลบ</button>
+                `;
+                adminDocumentListContainer.appendChild(adminDocElement);
+            });
+
+            if (!documentsFound) {
+                const msg = (filterType === 'all') ? 'ยังไม่มีเอกสารในระบบ' : `ไม่พบเอกสารที่ถูกกรอง`;
+                documentListContainer.innerHTML = `<p style="text-align: center;">${msg}</p>`;
+                adminDocumentListContainer.innerHTML = `<p style="text-align: center;">ไม่มีเอกสารให้จัดการ</p>`;
+            }
+
+            adminDocumentListContainer.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', handleDeleteDocument);
+            });
+        }
+
+        // --- Core Logic Functions ---
+        
+        function handleSystemReset() {
+            const confirmedPass = prompt('**คำเตือน:** การรีเซ็ตจะล้างข้อมูลเอกสารและประเภททั้งหมด!\n\nกรุณาใส่รหัสผ่านผู้ดูแล ("NDTS2KNP") เพื่อยืนยันการรีเซ็ต:');
+            
+            if (confirmedPass === ADMIN_PASS) {
+                localStorage.removeItem('documents');
+                localStorage.removeItem('categories');
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('selectedFilter');
+
+                // ล้าง Blob URLs ที่สร้างไว้เพื่อป้องกัน Memory Leak
+                documents.forEach(doc => {
+                    if (doc.blobUrl) {
+                        URL.revokeObjectURL(doc.blobUrl);
+                    }
+                });
+
+                loadInitialState();
+                
+                alert('รีเซ็ตระบบสำเร็จ! ข้อมูลถูกล้างเป็นค่าเริ่มต้นแล้ว');
+                updateUI();
+                
+            } else if (confirmedPass !== null) {
+                alert('รหัสผ่านผู้ดูแลไม่ถูกต้อง! การรีเซ็ตถูกยกเลิก');
+            }
+        }
+        
+        function goBackToCategory() {
+            if (userRole === 'user') {
+                selectedFilter = 'all'; 
+                saveState();
+            }
+            updateUI(); 
+        }
+
+        function updateUI() {
+            loadInitialState(); 
+
+            mainLoginSelect.style.display = 'none';
+            userLoginSection.style.display = 'none';
+            adminLoginSection.style.display = 'none';
+            categorySelectorSection.style.display = 'none'; 
+            documentViewerSection.style.display = 'none';
+            adminPanelSection.style.display = 'none';
+            logoutBtn.style.display = 'none'; 
+
+            renderCategories(); 
+
+            const isUserLoggedIn = isLoggedIn && userRole === 'user';
+            const isAdminLoggedIn = isLoggedIn && userRole === 'admin';
+            
+            if (isLoggedIn) {
+                logoutBtn.style.display = 'flex'; 
+            }
+            
+            if (isAdminLoggedIn) {
+                adminPanelSection.style.display = 'block';
+                renderDocumentList(docTypeFilter.value); 
+
+            } else if (isUserLoggedIn) {
+                const isViewingMainCategory = !selectedFilter.includes('-') && selectedFilter !== 'all';
+
+                if (!isViewingMainCategory) {
+                    categorySelectorSection.style.display = 'block';
+                } else {
+                    documentViewerSection.style.display = 'block';
+                    renderDocumentList(selectedFilter); 
+                }
+
+            } else {
+                mainLoginSelect.style.display = 'block';
+            }
+        }
+
+        function handleLogin(role, password, messageElement, onSuccess) {
+            let correctPass = role === 'admin' ? ADMIN_PASS : USER_PASS;
+
+            if (password === correctPass) {
+                isLoggedIn = true;
+                userRole = role;
+                selectedFilter = 'all'; 
+                saveState();
+
+                messageElement.textContent = '';
+                onSuccess();
+                updateUI();
+            } else {
+                messageElement.textContent = 'รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
+            }
+        }
+
+        function handleLogout() {
+            isLoggedIn = false;
+            userRole = 'guest';
+            selectedFilter = 'all';
+            saveState(); 
+            updateUI();
+        }
+
+        function selectCategory(mainCategoryValue, mainCategoryName) {
+            selectedFilter = mainCategoryValue; 
+            saveState();
+            updateUI(); 
+        }
+        
+        function handleAddCategory() {
+            const mainName = newCategoryNameInput.value.trim();
+            const subName = newSubCategoryNameInput.value.trim(); 
+            
+            if (!mainName || !subName) {
+                categoryMessage.className = 'message error-message';
+                categoryMessage.textContent = 'กรุณากรอกทั้งชื่อประเภทเอกสารหลักและชื่อเอกสารย่อย';
+                return;
+            }
+
+            const mainValue = mainName.toLowerCase().replace(/\s/g, '');
+            const subValue = subName.toLowerCase().replace(/\s/g, '');
+            const uniqueValue = `${mainValue}-${subValue}`;
+            
+            if (categories.some(c => c.value === mainValue && c.subValue === subValue)) {
+                categoryMessage.className = 'message error-message';
+                categoryMessage.textContent = 'ประเภท (หลักและย่อย) นี้มีอยู่แล้ว';
+                return;
+            }
+            
+            categories.push({ 
+                value: mainValue, 
+                name: mainName, 
+                subValue: subValue, 
+                subName: subName 
+            });
+            saveState();
+            renderCategories();
+            newCategoryNameInput.value = '';
+            newSubCategoryNameInput.value = ''; 
+            categoryMessage.className = 'message success-message';
+            categoryMessage.textContent = `สร้างประเภท "${mainName} - ${subName}" สำเร็จ!`;
+        }
+
+        function handleDeleteCategory(event) {
+            // ตรวจสอบว่าคลิกที่ปุ่ม 'x' (delete-cat) จริงหรือไม่
+            if (!event.target.classList.contains('delete-cat')) return;
+            const uniqueValueToDelete = event.target.getAttribute('data-cat');
+            
+            if (!uniqueValueToDelete || !uniqueValueToDelete.includes('-')) {
+                categoryMessage.className = 'message error-message';
+                categoryMessage.textContent = 'รูปแบบประเภทเอกสารไม่ถูกต้อง (ขาด Main/Sub ID)';
+                return;
+            }
+
+            // **เงื่อนไขสำคัญ: ตรวจสอบว่ามีเอกสารอยู่ในประเภทนี้หรือไม่**
+            if (documents.some(doc => doc.type === uniqueValueToDelete)) {
+                
+                // **ข้อความแจ้งเตือนเมื่อลบไม่ได้**
+                categoryMessage.className = 'message error-message';
+                categoryMessage.textContent = 'ไม่สามารถลบประเภทได้! กรุณาลบเอกสารทั้งหมดในประเภทนี้ออกก่อน';
+                return;
+            }
+
+            // เพิ่มการยืนยันก่อนลบจริง
+            const categoryDisplay = categories.find(c => `${c.value}-${c.subValue}` === uniqueValueToDelete);
+            const confirmMsg = categoryDisplay ? `${categoryDisplay.name} - ${categoryDisplay.subName}` : uniqueValueToDelete;
+
+            if (!confirm(`คุณแน่ใจหรือไม่ว่าต้องการลบประเภทเอกสาร: ${confirmMsg}?`)) {
+                 categoryMessage.textContent = 'การลบถูกยกเลิก';
+                 categoryMessage.className = 'message'; // Clear status
+                return;
+            }
+
+            const parts = uniqueValueToDelete.split('-');
+            const [mainVal, subVal] = parts;
+            // กรองประเภทเอกสารที่ถูกเลือกออกไป
+            categories = categories.filter(cat => !(cat.value === mainVal && cat.subValue === subVal));
+            saveState();
+            
+            // Re-render เพื่อให้แท็กหายไปทันที
+            renderCategories(); 
+            
+            categoryMessage.className = 'message success-message';
+            categoryMessage.textContent = 'ลบประเภทเอกสารสำเร็จแล้ว!';
+        }
+
+        function handleUploadDocument() {
+            const files = fileUploader.files;
+            const selectedType = uploadDocTypeSelect.value; 
+            
+            if (files.length === 0) {
+                uploadMessage.className = 'message error-message';
+                uploadMessage.textContent = 'กรุณาเลือกไฟล์ที่จะอัปโหลด';
+                return;
+            }
+
+            if (!selectedType) {
+                uploadMessage.className = 'message error-message';
+                uploadMessage.textContent = 'กรุณาเลือกประเภทเอกสาร';
+                return;
+            }
+
+            Array.from(files).forEach(file => {
+                const parts = file.name.split('.');
+                const extension = parts.length > 1 ? parts.pop() : '';
+                const docName = file.name;
+                
+                const blobUrl = URL.createObjectURL(file); 
+                
+                documents.push({
+                    id: nextDocId++,
+                    name: docName,
+                    type: selectedType,
+                    extension: extension,
+                    blobUrl: blobUrl
+                });
+            });
+
+            saveState();
+            
+            renderDocumentList(selectedFilter); 
+            
+            uploadMessage.className = 'message success-message';
+            uploadMessage.textContent = `อัปโหลดเอกสาร ${files.length} ไฟล์สำเร็จ!`;
+            fileUploader.value = ''; 
+        }
+
+        function handleDeleteDocument(event) {
+            if (userRole !== 'admin') return; 
+
+            const docId = parseInt(event.currentTarget.getAttribute('data-doc-id'));
+            
+            const docToDelete = documents.find(doc => doc.id === docId);
+            if (docToDelete && docToDelete.blobUrl) {
+                URL.revokeObjectURL(docToDelete.blobUrl);
+            }
+
+            documents = documents.filter(doc => doc.id !== docId);
+            saveState();
+            renderDocumentList(docTypeFilter.value);
+            uploadMessage.className = 'message success-message';
+            uploadMessage.textContent = 'ลบเอกสารสำเร็จ!';
+        }
+
+        // --- Event Listeners ---
+        showUserLoginBtn.addEventListener('click', () => {
+            mainLoginSelect.style.display = 'none';
+            userLoginSection.style.display = 'block';
+        });
+        showAdminLoginBtn.addEventListener('click', () => {
+            mainLoginSelect.style.display = 'none';
+            adminLoginSection.style.display = 'block';
+        });
+        
+        userLoginBackBtn.addEventListener('click', updateUI); 
+        adminLoginBackBtn.addEventListener('click', updateUI); 
+
+        accessDocsBtn.addEventListener('click', () => {
+            userMessage.textContent = '';
+            handleLogin('user', userPasswordInput.value.trim(), userMessage, () => {
+                userPasswordInput.value = '';
+            });
+        });
+
+        adminAccessBtn.addEventListener('click', () => {
+            adminMessage.textContent = '';
+            handleLogin('admin', adminPasswordInput.value.trim(), adminMessage, () => adminPasswordInput.value = '');
+        });
+
+        docTypeFilter.addEventListener('change', (event) => {
+            selectedFilter = event.target.value; 
+            saveState();
+            renderDocumentList(selectedFilter);
+        });
+
+        logoutBtn.addEventListener('click', handleLogout); 
+        categoryBackBtn.addEventListener('click', handleLogout); 
+
+        goBackBtn.addEventListener('click', goBackToCategory); 
+        adminBackBtn.addEventListener('click', handleLogout); 
+
+        addCategoryBtn.addEventListener('click', handleAddCategory);
+        
+        // **Event Listener สำหรับปุ่ม 'x' เพื่อเรียกฟังก์ชันลบประเภทเอกสาร**
+        currentCategoriesContainer.addEventListener('click', handleDeleteCategory);
+        
+        uploadBtn.addEventListener('click', handleUploadDocument);
+        
+        resetSystemBtn.addEventListener('click', handleSystemReset);
+
+
+        // --- Initial Load ---
+        loadInitialState();
+        updateUI();
+    </script>
+</body>
+</html>
